@@ -1,0 +1,48 @@
+/* Seasonal christmas layer. Only active while body.xmas is set by seasonal.js. */
+#xmas-snow {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 40;
+}
+
+/* Santa hat on the navbar and splash logos.
+   Image: Santa hat by Theresa Knott, CC0 public domain, via freesvg.org */
+body.xmas .logo,
+body.xmas .splash-logo {
+  position: relative;
+}
+/* shrink the splash logo box to the text so the hat anchors to the first letter */
+body.xmas .splash-logo {
+  display: inline-block;
+}
+body.xmas .logo::before,
+body.xmas .splash-logo::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  background: url('seasonal/santa-hat.png') center / contain no-repeat;
+  filter: drop-shadow(1px 2px 0 rgba(0,0,0,0.6));
+}
+body.xmas .logo::before {
+  width: 28px;
+  height: 28px;
+  left: -17px;
+  top: -19px;
+  transform: rotate(-6deg);
+}
+body.xmas .splash-logo::before {
+  width: 56px;
+  height: 56px;
+  left: -34px;
+  top: -38px;
+  transform: rotate(-6deg);
+}
+
+/* Christmas pointer: Christmas tree by Jean Victor Balin, CC0 public domain, via freesvg.org.
+   Inherited, so elements with their own cursor (links, buttons, text fields) keep it. */
+body.xmas {
+  cursor: url('seasonal/christmas-tree.png') 13 3, default;
+}
